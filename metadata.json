@@ -1,0 +1,6 @@
+{
+  "name": "Gursha Grade 7 App Creator Challenge",
+  "description": "Creative Launch and MIT App Inventor Learning Experience for Grade 7 students in Addis Ababa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

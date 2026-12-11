@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gursha Grade 7 — Printable Offline App Inventor Task Cards Bundle</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; color: #0F172A; background: #FFFFFF; margin: 24px; line-height: 1.5; }
+    h1 { font-size: 22px; margin-bottom: 6px; }
+    h2 { font-size: 18px; margin: 4px 0; }
+    h3 { font-size: 14px; margin: 12px 0 4px; border-bottom: 1px solid #CBD5E1; padding-bottom: 4px; }
+    .banner { border: 2px solid #B45309; background: #FFFBEB; padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; font-size: 13px; }
+    .kit { border: 1px solid #64748B; border-radius: 10px; padding: 16px; margin-bottom: 24px; page-break-inside: avoid; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    pre { background: #F8FAFC; border: 1px solid #CBD5E1; padding: 10px; font-size: 11px; border-radius: 6px; white-space: pre-wrap; }
+    code { font-family: monospace; }
+    @media print { .kit { page-break-after: always; } }
+  </style>
+</head>
+<body>
+  <h1>Gursha Grade 7 App Creator Challenge — Offline Task Cards Kit</h1>
+  <div class="banner">
+    <strong>Zero-Internet Contingency Pack (D005 / D010):</strong> MIT App Inventor requires internet and its <code>.aia</code> starter import remains <strong>UNVERIFIED</strong> on school PCs. If school Wi-Fi drops, hand out these from-blank design, block-logic, test, and debugging cards so every student completes the computational design thinking lesson cleanly. Zero external CDNs; zero student PII.
+  </div>
+
+  <article class="kit">
+    <h2>P01 · Homework Due Checker / የቤት ስራ መከታተያ</h2>
+    <p><strong>Icon:</strong> <code>Downloads/gursha-p01-icon-128.png</code> · <strong>Blank Project:</strong> <code>P01_Homework_Checker</code></p>
+    <div class="grid">
+      <div>
+        <h3>Card 1–2: Components &amp; Blocks</h3>
+        <p>Components: <code>ImageIcon</code>, <code>TextBoxSubject</code>, <code>TextBoxDue</code>, <code>ButtonAdd</code>, <code>ButtonClear</code>, <code>LabelStatus</code>, <code>LabelHomeworkList</code>.</p>
+        <pre>initialize global homeworkList to ""
+when ButtonAdd.Click do
+  if not( is empty?(TextBoxSubject.Text) ) then
+    set global homeworkList to join(get global homeworkList, "\n• ", TextBoxSubject.Text, " — Due: ", TextBoxDue.Text)
+    set LabelHomeworkList.Text to get global homeworkList
+    set LabelStatus.Text to join("Saved: ", TextBoxSubject.Text)
+  else
+    set LabelStatus.Text to "Please type a subject first!"</pre>
+      </div>
+      <div>
+        <h3>Card 3–4: Test &amp; Debug Challenge</h3>
+        <ul>
+          <li>Test empty click -> friendly prompt, no blank bullet.</li>
+          <li>Add 2 subjects -> BOTH lines stay visible.</li>
+          <li><strong>Debug Key:</strong> Overwriting <code>LabelHomeworkList.Text</code> directly erases item 1; must join <code>get global homeworkList</code> first.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="kit">
+    <h2>P02 · Pocket-Money Tracker / የኪስ ገንዘብ መከታተያ</h2>
+    <p><strong>Icon:</strong> <code>Downloads/gursha-p02-icon-128.png</code> · <strong>Blank Project:</strong> <code>P02_Pocket_Money</code></p>
+    <div class="grid">
+      <div>
+        <h3>Card 1–2: Components &amp; Blocks</h3>
+        <p>Components: <code>ImageIcon</code>, <code>LabelBalance</code>, <code>TextBoxAmount (NumbersOnly)</code>, <code>ButtonAddMoney</code>, <code>ButtonSpendMoney</code>, <code>LabelStatus</code>.</p>
+        <pre>initialize global totalBirr to 0
+when ButtonAddMoney.Click do
+  if is number?(TextBoxAmount.Text) then
+    set global totalBirr to (get global totalBirr + TextBoxAmount.Text)
+    set LabelBalance.Text to join(get global totalBirr, " Birr")
+    set LabelStatus.Text to join("Added ", TextBoxAmount.Text, " Birr!")
+  else
+    set LabelStatus.Text to "Type a number first (e.g. 20)."</pre>
+      </div>
+      <div>
+        <h3>Card 3–4: Test &amp; Debug Challenge</h3>
+        <ul>
+          <li>Test empty click -> zero math crash.</li>
+          <li>Add 50, then 25 -> balance shows <code>75 Birr</code>.</li>
+          <li><strong>Debug Key:</strong> Missing <code>is number?</code> guard causes App Inventor <code>+ [0], []</code> error on empty input.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="kit">
+    <h2>P03 · Chore Stars / የቤት ስራ ኮከቦች</h2>
+    <p><strong>Icon:</strong> <code>Downloads/gursha-p03-icon-128.png</code> · <strong>Blank Project:</strong> <code>P03_Chore_Stars</code></p>
+    <div class="grid">
+      <div>
+        <h3>Card 1–2: Components &amp; Blocks</h3>
+        <p>Components: <code>ImageIcon</code>, <code>TextBoxChore</code>, <code>LabelStarSymbols</code>, <code>LabelStarCount</code>, <code>ButtonEarnStar</code>, <code>ButtonResetDay</code>, <code>LabelMessage</code>.</p>
+        <pre>initialize global starCount to 0
+initialize global starsText to ""
+when ButtonEarnStar.Click do
+  set global starCount to (get global starCount + 1)
+  set global starsText to join(get global starsText, "★ ")
+  set LabelStarSymbols.Text to get global starsText
+  set LabelStarCount.Text to join("Stars earned: ", get global starCount)</pre>
+      </div>
+      <div>
+        <h3>Card 3–4: Test &amp; Debug Challenge</h3>
+        <ul>
+          <li>Tap 5 times -> shows 5 stars &amp; milestone message.</li>
+          <li><strong>Debug Key:</strong> Plugging constant <code>0 + 1</code> instead of <code>get global starCount + 1</code> freezes counter at 1.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="kit">
+    <h2>P04 · Fare &amp; Shopping Total / የትራንስፖርት እና የግብይት ድምር</h2>
+    <p><strong>Icon:</strong> <code>Downloads/gursha-p04-icon-128.png</code> · <strong>Blank Project:</strong> <code>P04_Fare_Shopping_Total</code></p>
+    <div class="grid">
+      <div>
+        <h3>Card 1–2: Components &amp; Blocks</h3>
+        <p>Components: <code>ImageIcon</code>, <code>TextBoxItem</code>, <code>TextBoxPrice (NumbersOnly)</code>, <code>TextBoxQty (NumbersOnly)</code>, <code>ButtonCalculateAdd</code>, <code>LabelReceipt</code>, <code>LabelGrandTotal</code>.</p>
+        <pre>initialize global grandTotal to 0
+when ButtonCalculateAdd.Click do
+  if and( is number?(TextBoxPrice.Text), is number?(TextBoxQty.Text) ) then
+    set global lineCost to (TextBoxPrice.Text * TextBoxQty.Text)
+    set global grandTotal to (get global grandTotal + get global lineCost)
+    set LabelGrandTotal.Text to join("Grand Total: ", get global grandTotal, " Birr")</pre>
+      </div>
+      <div>
+        <h3>Card 3–4: Test &amp; Debug Challenge</h3>
+        <ul>
+          <li>Taxi 15 × 2 (30) + Bread 20 × 3 (60) -> <code>90 Birr</code>.</li>
+          <li><strong>Debug Key:</strong> Using <code>+</code> instead of <code>*</code> for <code>lineCost</code> computes <code>20 + 3 = 23 Birr</code> instead of <code>60 Birr</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</body>
+</html>

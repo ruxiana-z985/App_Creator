@@ -1,0 +1,31 @@
+node_modules/
+build/
+dist/
+dev-dist/
+coverage/
+.next/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Databases and local student/session stores (never commit student data)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+prisma/*.db
+
+# Student identity mapping, exports, and raw observation records
+01_RESEARCH_AND_EVIDENCE/student-observations/*
+!01_RESEARCH_AND_EVIDENCE/student-observations/README.md
+07_DATA_AND_ANALYTICS/exports/*
+!07_DATA_AND_ANALYTICS/exports/README.md
+exports/
+student-data/
+*identity-map*
+*pseudonym-map*
+playwright-report/
+test-results/
